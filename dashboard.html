@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J M&S - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>J M&S</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="inicio">🏠 Inicio</a>
+            <a href="#" class="nav-item" data-section="estudiantes">👥 Estudiantes</a>
+            <a href="#" class="nav-item student-hide" data-section="grados">📚 Grados</a>
+            <a href="#" class="nav-item student-hide" data-section="entregas">🍽️ Entregas</a>
+            <a href="#" class="nav-item admin-only student-hide" data-section="usuarios">⚙️ Usuarios</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="welcome">
+                <h1>Bienvenido, <span id="userName">Usuario</span></h1>
+                <p id="userRole">Rol</p>
+            </div>
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">U</div>
+            </div>
+        </header>
+        
+        <!-- Sección: Inicio -->
+        <section id="inicio" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalEstudiantes">0</h3>
+                        <p>Total Estudiantes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-info">
+                        <h3 id="entregados">0</h3>
+                        <p>Entregados</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <div class="stat-info">
+                        <h3 id="pendientes">0</h3>
+                        <p>Pendientes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">📊</div>
+                    <div class="stat-info">
+                        <h3 id="actividad">0%</h3>
+                        <p>Actividad</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Listados recientes</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Grado</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentList">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección: Estudiantes -->
+        <section id="estudiantes" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Gestión de Estudiantes</h3>
+                    <div class="card-actions">
+                        <input type="text" id="searchStudent" placeholder="Buscar...">
+                        <select id="filterGrado">
+                            <option value="">Todos los Grados</option>
+                        </select>
+                        <select id="filterEstado">
+                            <option value="">Todos los Estados</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Entregado">Entregado</option>
+                        </select>
+                        <button class="btn-primary student-hide" id="addStudentBtn">+ Agregar</button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Grado</th>
+                                <th>Estado</th>
+                                <th class="student-hide">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsList">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección: Grados -->
+        <section id="grados" class="content-section student-hide">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Gestión de niveles académicos y cursos</h3>
+                    <button class="btn-primary" id="addGradoBtn">+ Agregar Grado</button>
+                </div>
+                <div class="grados-grid" id="gradosGrid">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección: Entregas -->
+        <section id="entregas" class="content-section student-hide">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Control de Entregas PAE</h3>
+                    <div class="card-actions">
+                        <input type="date" id="fechaEntrega">
+                        <button class="btn-primary" id="registrarEntregaBtn">Registrar Entrega</button>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text">ACTIVIDAD <span id="progressPercent">0%</span> completado</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Grado</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entregasList">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección: Usuarios (Solo Admin) -->
+        <section id="usuarios" class="content-section student-hide">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Gestión de Usuarios</h3>
+                    <button class="btn-primary" id="addUserBtn">+ Agregar Usuario</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Rol</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersList">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Modal Genérico -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Título</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage">Mensaje</span>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
